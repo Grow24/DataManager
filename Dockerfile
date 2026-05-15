@@ -15,8 +15,12 @@ ENV N8N_COMMUNITY_PACKAGES_ENABLED=true
 # Fix permissions
 RUN chown -R node:node /data
 
-# Zeabur injects PORT (usually 8080); override at runtime with N8N_PORT=${PORT}
 ENV N8N_LISTEN_ADDRESS=0.0.0.0
 EXPOSE 8080
 
+COPY docker-entrypoint.sh /docker-entrypoint-zeabur.sh
+RUN chmod +x /docker-entrypoint-zeabur.sh
+
 USER node
+ENTRYPOINT ["tini", "--", "/docker-entrypoint-zeabur.sh"]
+CMD ["n8n", "start"]
