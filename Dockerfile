@@ -28,4 +28,4 @@ RUN chmod +x /docker-entrypoint-zeabur.sh
 
 USER node
 ENTRYPOINT ["tini", "--", "/docker-entrypoint-zeabur.sh"]
-CMD ["n8n", "start"]
+CMD ["start"]
